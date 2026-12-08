@@ -7559,6 +7559,294 @@ function Calendario({ eventos, setEventos, evidencias, setEvidencias, usuario, r
 }
 
 /* ---------- Consejo Técnico Escolar ---------- */
+/* ---------- CTE · Tercera Sesión Ordinaria 2026-2027 (8 dic 2026) ----------
+   Organiza el material que mandó la Supervisión 052 (SESIÓN 3.zip):
+   agenda del CTZ (25 nov), orientaciones SEP para directivos y para docentes
+   (multigrado), el tema del Itinerario "Vinculación de los elementos
+   curriculares en la Fase 6", la retroalimentación al PIC (etapas 5, 6 y 7),
+   el seguimiento al PEMC con la nomenclatura L / EP / RI, y los asuntos
+   generales de diciembre. Lo que el director captura se guarda en la Hoja con
+   claves "cteS3:..." (no "cte:", que es la lista de la bitácora). */
+const CTE3_PDF = {
+  agenda: "assets/cte/sesion3/Agenda_3a_sesion_CTZ_052.pdf",
+  directivos: "assets/cte/sesion3/Orientaciones_3a_sesion_directivos.pdf",
+  docentes: "assets/cte/sesion3/Orientaciones_3a_sesion_docentes_multigrado.pdf",
+  tema1: "assets/cte/sesion3/Tema1_Vinculacion_elementos_curriculares_Fase6.pdf",
+};
+const CTE3_AGENDA = [
+  ["8:00–9:00", "Bienvenida e instalación de la sesión. Lectura del acta de la 2ª Sesión Ordinaria (secretaria de bitácora: Mtra. Itzel Sánchez Torres)."],
+  ["9:00–10:00", "Orientaciones para la preparación de la 3ª Sesión Ordinaria del CTE. Itinerario de CTE por escuela."],
+  ["10:30–12:00", "Trabajo por proyectos (Itinerario): intercambio de experiencias de la primera presentación del PIC y retroalimentación de las etapas del PIC."],
+  ["12:30–13:00", "Seguimiento al Programa de Mejora Continua."],
+  ["13:00–14:00", "Asuntos generales."],
+  ["—", "Formulario de seguimiento a CTE (27 de noviembre de 2026). Cierre. Recursos: gestion.cte.sep.gob.mx/insumos"],
+];
+const CTE3_PRINCIPIOS = [
+  ["Contextualización", "Comprensión de la realidad de cada territorio y codiseño pertinente."],
+  ["Comunidad de aprendizaje", "Intercambio de saberes, conocimientos y prácticas mediante la colaboración."],
+  ["Autonomía profesional", "Reconocer la experiencia y capacidad para tomar decisiones pedagógicas."],
+  ["Libertad de elección", "Se pueden elegir temas distintos a los que propone la autoridad."],
+  ["Protagonismo del colectivo", "Maestras y maestros deciden los procesos educativos de su comunidad."],
+];
+const CTE3_TEMATICAS = ["1. Planeación didáctica — apuntes sobre el plano didáctico en la NEM", "2. Convivencia escolar — estrategias para ambientes escolares pacíficos", "3. Inclusión y atención a la diversidad — ajustes razonables (discapacidad y aptitudes sobresalientes)", "4. Cultura digital — pantallas, redes sociales e IA en NNA", "5. Diversidad e identidades — infancias y adolescencias trans y no binarias", "6. Bienestar docente — cuidarnos para enseñar y convivir"];
+const CTE3_VINCULACION = [
+  ["a) A partir de Contenidos", "Varios Contenidos de distintas disciplinas para ver una misma situación desde perspectivas complementarias."],
+  ["b) Entre PDA", "Se cuidan las formas de aprender: investigar, analizar, argumentar, formular hipótesis, comunicar, proponer soluciones."],
+  ["c) A partir de Conceptos", "Una idea que organiza saberes de varias disciplinas (ej. Diversidad)."],
+  ["d) A partir de un Tema disciplinar", "Un tema del Programa Sintético que conecta varios Contenidos (ej. Recursos literarios)."],
+  ["e) A partir de Ejes Articuladores", "El eje une Contenidos y PDA con la realidad (ej. Vida saludable)."],
+  ["f) A partir de temas de interés de la comunidad", "Lo que estudiantes, docentes y familias consideran relevante."],
+];
+const CTE3_PROPUESTA_VINCULACION = `Tipo de vinculación: f) a partir de un tema de interés de la comunidad, con el Eje Articulador Pensamiento crítico.
+Situación de Xoyatla (PIC "Las matemáticas de todos los días"): bajo dominio de las operaciones básicas (fracciones, decimales, división) para resolver problemas de la tienda, la venta y el campo.
+• Saberes y Pensamiento Científico (Matemáticas): operaciones con fracciones y decimales; obtención y representación de información (tablas y gráficas de los precios y cosechas de la comunidad).
+• Lenguajes (Español): comprender y redactar el enunciado de un problema; elaborar instructivos o carteles para la feria matemática.
+• Ética, Naturaleza y Sociedades (Geografía / Historia): actividades económicas de Xoyatla (campo y comercio) y cómo se mide y se reparte.
+• De lo Humano y lo Comunitario (Tecnología / Ed. Socioemocional): procesos técnicos de la comunidad (medir, pesar, repartir una cosecha) y trabajo colaborativo sin burlas al equivocarse.
+Producto común: la tiendita y los juegos de la feria matemática (Etapa 7).`;
+const CTE3_PREGUNTAS_PIC = [
+  "¿De qué manera los instrumentos de diagnóstico aplicados nos permiten asegurar que la problemática elegida responde a una necesidad real de la comunidad y no solo a una percepción del colectivo?",
+  "¿Qué rol real tuvieron las y los adolescentes en la construcción de las tablas de problemáticas por territorio y en la redacción de los horizontes de expectativas?",
+  "¿Cómo podemos transformar las asambleas intergrados para que los estudiantes sean protagonistas en la definición del rumbo del proyecto?",
+  "¿Qué elementos de la metodología sociocrítica (horizontes de expectativas, estrategias detonadoras, asambleas) estamos sustituyendo por términos tradicionales (objetivos, metas) y cómo afecta esto el sentido formativo?",
+  "¿Cómo hemos aprovechado los videos de la semana de inicio y los Libros de Texto para unificar criterios metodológicos?",
+  "¿Cómo se vinculan las acciones de las etapas 5, 6 y 7 con los Campos Formativos, los PPA y los PA de cada grado?",
+  "Al revisar el cronograma, ¿qué actividades responden a los intereses de los alumnos y cuáles son carga operativa que podría frenar el proyecto?",
+];
+const CTE3_RETRO_PIC = [
+  ["Revisar en colectivo los insumos base", "Analizar en CTE los videos de la semana de inicio y Nuestro libro de proyectos (Tomos I, II y III) para el enfoque metodológico de Telesecundaria."],
+  ["Garantizar la trazabilidad del diagnóstico", "Cada problemática con su evidencia (encuestas, entrevistas, observación, datos) construida junto con el alumnado."],
+  ["Priorizar calidad sobre cantidad", "Depurar el cronograma; cada acción de las etapas 5, 6 y 7 ligada a los contenidos de los Proyectos Académicos."],
+  ["Institucionalizar las asambleas intergrados", "Fechas concretas en el calendario para que 1°, 2° y 3° dialoguen, tomen acuerdos y evalúen avances."],
+];
+const CTE3_ETAPAS = [
+  { n: 5, titulo: "Etapa 5 · Localización de información (Trimestre II — se presenta al fin del 2° trimestre)", puntos: [
+    "Vincular con los PPA y PA del Trimestre II: solo Proyectos Académicos que aporten datos o herramientas para entender las causas del problema.",
+    "Diversificar fuentes con identidad comunitaria: guiones de entrevista a adultos mayores, autoridades, productores, personal de salud.",
+    "Definir productos de registro: fichas de trabajo, cuadros comparativos, mapas comunitarios o bitácoras por grado.",
+    "Cronograma realista: 2 acciones clave por grado (qué investiga 1°, 2° y 3°) y cerrar con asamblea intergrados.",
+    "Antes: contenidos útiles, responsables, tiempos, productos y criterios de evaluación. Durante: presentar la búsqueda y los saberes locales. Después: nuevo plan de búsqueda para la etapa 6 (Nuestro libro de proyectos II, 2°, p. 248).",
+  ] },
+  { n: 6, titulo: "Etapa 6 · Elaboración de alternativas de solución", puntos: [
+    "Valoración estudiantil en asamblea: cada grado elige, argumentando, las mejores alternativas por Campo Formativo.",
+    "Potenciar las estrategias detonadoras (maquetas, infografías, carteles, folletos, dramatizaciones, prototipos, campañas) como vehículo de la solución.",
+    "Un solo plan de acción comunitario articulado por grado y campo, sin tareas ajenas al currículo.",
+    "Comisiones mixtas (alumnos de los 3 grados) con roles y fechas límite antes de la asamblea previa a la etapa 7.",
+  ] },
+  { n: 7, titulo: "Etapa 7 · Presentación de las alternativas de solución", puntos: [
+    "Encuadre metodológico: explicar a la comunidad cómo y con qué criterios los alumnos eligieron lo que se presenta.",
+    "Muestra articulada: cada Proyecto Parcial de Aula con sus beneficios y su relación con el PIC.",
+    "Antes: ensayos, logística, orden del día, comisiones. Durante: los alumnos explican, no leen láminas. Después: retroalimentación de padres, autoridades y docentes.",
+    "Asamblea de cierre por comisiones: logros y áreas de oportunidad como insumo del próximo ciclo.",
+  ] },
+];
+// Seguimiento al PEMC: ámbitos del PEMC 2026-2027 de la escuela, con su objetivo
+// y meta; la evidencia es una PROPUESTA con lo que ya consta en la app.
+const CTE3_PMC = [
+  { id: "aprov", ambito: "Aprovechamiento escolar y asistencia / Prácticas docentes y directivas", meta: "Sana convivencia: realizar el 80% de las actividades del programa de convivencia (indicador: actividades realizadas / programadas).", acciones: "Capacitar en Reglamento de Convivencia; difundirlo; bitácora de incidentes; Manual de Sana Convivencia y Brigada Escolar; Ruta de actuación.", periodo: "Todo el ciclo", evidencia: "Reglamento de Convivencia vigente; bitácora de incidentes en Control Escolar; formatos 1-B, 2-B y 3-B del Acuerdo 09/09/26 (uso responsable de dispositivos); Día Naranja; asistencia diaria y resumen trimestral en la app." },
+  { id: "planes", ambito: "Avance de los Planes y Programas Educativos", meta: "Aplicar el 100% del Programa Analítico por Campos Formativos con revisión trimestral en CTE (indicador: PPA desarrollados / planeados).", acciones: "Analizar el examen diagnóstico; revisar en CTE el avance del Programa Analítico; ajustarlo; SIATECCE.", periodo: "Revisión trimestral", evidencia: "Examen diagnóstico y EIA capturados y analizados; Programa Analítico 2026-2027; registro de calificaciones del 1er periodo (13 nov); captura SIATECCE." },
+  { id: "comunidad", ambito: "Participación de la Comunidad", meta: "Que el 100% de los grupos presente a la comunidad al menos un producto de su avance (indicador: productos presentados / grupos).", acciones: "Implementar el PIC; vincular a padres; presentación pública (feria); Asamblea de inicio de ciclo.", periodo: "Todo el ciclo", evidencia: "Asamblea de padres de inicio de ciclo (acta); PIC etapas 1 a 4 presentado con guion y diapositivas por los 3 grados; Consejo de Participación Escolar instalado." },
+  { id: "infra", ambito: "Infraestructura y Equipamiento", meta: "Al menos una acción concreta de mejora de agua o residuos y botes de separación en los 3 salones.", acciones: "Diagnóstico de agua y basura; botes de separación; gestión ante el municipio; Programa Interno de Protección Civil.", periodo: "Todo el ciclo", evidencia: "Instalación de paneles solares; instalación y reparación de cámaras; pintura y fumigación (Corte de Caja); solicitudes a la Presidencia en Solicitudes y agradecimientos." },
+  { id: "formacion", ambito: "Formación Docente", meta: "Los 2 docentes participan en al menos una actividad de formación por trimestre.", acciones: "Materiales de la Academia Estatal; compartir estrategias del PIC; documentar aprendizajes.", periodo: "Por trimestre", evidencia: "Sesiones 1, 2 y 3 de CTZ y CTE; Academia Estatal; curso ABC de las Emociones (cierra 11 dic); acción de formación de Pensamiento Científico y Matemático." },
+  { id: "autoridad", ambito: "Desempeño de la Autoridad Escolar", meta: "Seguimiento trimestral en CTE del PEMC, el PIC y los casos de la bitácora (indicador: sesiones con seguimiento / sesiones del ciclo).", acciones: "PEMC y PIC como punto fijo de cada CTE; seguimiento de casos; comunicación con la Supervisión 052.", periodo: "Cada sesión de CTE", evidencia: "Bitácora de sesiones CTE en la app; seguimiento al PEMC en esta 3ª sesión; correos de la Supervisión pasados al calendario." },
+  { id: "admin", ambito: "Carga Administrativa", meta: "Centralizar datos en Control Escolar para reducir captura duplicada.", acciones: "Control Escolar como fuente única; reportes exportables; simplificar trámites; cortes de caja a tiempo.", periodo: "Revisión trimestral", evidencia: "Corte de Caja e Informe Bimestral (2° bimestre entregado el 9 nov); boletas, oficios, responsivas y formatos 911 generados desde la app." },
+];
+const CTE3_AVANCES = { L: { txt: "L · Lograda (100%)", color: "#2e6b2e" }, EP: { txt: "EP · En proceso (50–99%)", color: "#a86a00" }, RI: { txt: "RI · Requiere intervención (<50%)", color: "#a0262c" } };
+const CTE3_PENDIENTES = [
+  { id: "maraton", fecha: "2026-11-25", txt: "Maratón por la lectura (Cruz Verde)" },
+  { id: "formcte", fecha: "2026-11-27", txt: "Formulario estatal de seguimiento a la 3ª sesión de CTE" },
+  { id: "conserv", fecha: "2026-11-27", txt: "Día de la conservación (Tepeojuma)" },
+  { id: "suelo", fecha: "2026-12-03", txt: "Día mundial del suelo (Patlanoaya)" },
+  { id: "sector", fecha: "2026-12-04", txt: "Juegos deportivos de Sector: básquetbol y fútbol (rol de semifinales y finales en la presentación)" },
+  { id: "ddhh", fecha: "2026-12-10", txt: "Día Internacional de los Derechos Humanos (Cultura de paz)" },
+  { id: "montanas", fecha: "2026-12-11", txt: "Día Internacional de las Montañas" },
+  { id: "abc", fecha: "2026-12-11", txt: "Cierre del curso El ABC de las Emociones" },
+  { id: "naranja", fecha: "2026-12-25", txt: "Día Naranja de diciembre" },
+  { id: "cedulas", fecha: "", txt: "Cédulas de registro" },
+  { id: "siatecce", fecha: "", txt: "SIATECCE" },
+  { id: "valjuegos", fecha: "", txt: "Valoración de los Juegos Deportivos de zona" },
+  { id: "convivio", fecha: "", txt: "Convivio de directores (fecha por confirmar)" },
+  { id: "pmc", fecha: "", txt: "Llenar el seguimiento al PEMC (L / EP / RI) de esta sesión" },
+  { id: "etapa5", fecha: "", txt: "Planear la Etapa 5 del PIC: 2 acciones por grado y fuentes comunitarias" },
+];
+const CTE3_NOTICIAS = [
+  ["Sembrar ciencia, cultivar igualdad (STEAM+)", "https://bdchamakes.sep.gob.mx/universos/pdf/Sembrar_Ciencia_STEAM-SEP-web.pdf"],
+  ["Cultura de Paz en y desde nuestra escuela", "https://bdchamakes.sep.gob.mx/universos/pdf/CULTURA-DE-PAZ-baja.pdf"],
+  ["Educación Multigrado (Cartografía Nacional Multigrado)", "https://educacionmultigrado.sep.gob.mx/"],
+  ["Insumos del CTE (SEP)", "http://gestion.cte.sep.gob.mx/insumos/#!/"],
+];
+
+function CTETerceraSesion({ onStamp, onRegistrarBitacora }) {
+  const [vista, setVista] = useState("resumen");
+  const [datos, setDatos] = useState({ pmc: {}, pendientes: {}, vinculacion: "", respuestas: {}, notas: "" });
+  const [cargado, setCargado] = useState(false);
+  const [imprimiendo, setImprimiendo] = useState(false);
+  const temporizador = useRef(null);
+  useEffect(() => { getStorage("cteS3:datos", null).then((d) => { if (d) setDatos((x) => ({ ...x, ...d })); setCargado(true); }); }, []);
+  const guardar = (nuevo) => {
+    setDatos(nuevo);
+    clearTimeout(temporizador.current);
+    temporizador.current = setTimeout(() => { setStorage("cteS3:datos", nuevo).then((ok) => ok && onStamp && onStamp("Guardado")); }, 900);
+  };
+  const setPmc = (id, campo, v) => guardar({ ...datos, pmc: { ...datos.pmc, [id]: { ...(datos.pmc[id] || {}), [campo]: v } } });
+  const pmcDe = (fila) => ({ evidencia: fila.evidencia, analisis: "", avance: "", ...(datos.pmc[fila.id] || {}) });
+  const hechos = CTE3_PENDIENTES.filter((p) => datos.pendientes[p.id]).length;
+  const imprimirPmc = () => {
+    setImprimiendo(true);
+    document.body.classList.add("solo-portal");
+    window.onafterprint = () => { document.body.classList.remove("solo-portal"); setImprimiendo(false); window.onafterprint = null; };
+    setTimeout(() => window.print(), 400);
+  };
+  const pestañas = [["resumen", "📋 Agenda y orientaciones"], ["tema", "🔗 Tema: vinculación curricular"], ["pic", "🧩 PIC: retroalimentación"], ["pmc", "📈 Seguimiento al PEMC"], ["diciembre", `🗓️ Pendientes de diciembre (${hechos}/${CTE3_PENDIENTES.length})`]];
+  const tit = (t) => <div className="font-display" style={{ fontWeight: 700, fontSize: "0.88rem", marginBottom: "0.4rem" }}>{t}</div>;
+  const li = { margin: "0.2rem 0", lineHeight: 1.5 };
+  const pdf = (href, txt) => <a href={href} target="_blank" rel="noopener" className="btn-secundario" style={{ fontSize: "0.72rem", textDecoration: "none" }}>📄 {txt}</a>;
+  const td = { border: "1px solid #999", padding: "4px 5px", fontSize: "8.5pt", verticalAlign: "top" };
+
+  return (
+    <div className="card" style={{ borderColor: "var(--guinda, #7a1a1f)" }}>
+      {imprimiendo && ReactDOM.createPortal(
+        <div className="solo-impresion portal-impresion" style={{ fontFamily: "Arial, sans-serif", color: "#000" }}>
+          <style>{"@page { size: letter landscape; margin: 1.2cm; }"}</style>
+          <div style={{ textAlign: "center", fontWeight: 700, fontSize: "11pt" }}>TELESECUNDARIA "AMADO NERVO" · C.C.T. 21ETV0473W · XOYATLA, TEPEOJUMA, PUE.</div>
+          <div style={{ textAlign: "center", fontWeight: 700, fontSize: "10pt", margin: "2px 0 8px" }}>SEGUIMIENTO AL PROGRAMA DE MEJORA CONTINUA · TERCERA SESIÓN ORDINARIA DEL CTE 2026-2027</div>
+          <div style={{ fontSize: "8pt", marginBottom: "6px" }}>Avance: [L] Lograda (100%) · [EP] En proceso (50%–99%, requiere continuidad) · [RI] Requiere intervención (&lt;50% o sin iniciar)</div>
+          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+            <thead><tr>{["Ámbito de intervención", "Objetivo y meta (indicador)", "Acciones planificadas", "Periodo", "Avance", "Evidencias recopiladas", "Análisis de factores (logros, obstáculos, causas de desfase)"].map((h) => <th key={h} style={{ ...td, background: "#e6dcc3" }}>{h}</th>)}</tr></thead>
+            <tbody>{CTE3_PMC.map((f) => { const v = pmcDe(f); return (
+              <tr key={f.id}><td style={{ ...td, fontWeight: 700 }}>{f.ambito}</td><td style={td}>{f.meta}</td><td style={td}>{f.acciones}</td><td style={td}>{f.periodo}</td><td style={{ ...td, textAlign: "center", fontWeight: 700 }}>{v.avance || ""}</td><td style={td}>{v.evidencia}</td><td style={td}>{v.analisis}</td></tr>
+            ); })}</tbody>
+          </table>
+          <div style={{ display: "flex", justifyContent: "space-around", marginTop: "40px", fontSize: "9pt", textAlign: "center" }}>
+            <div style={{ width: "35%", borderTop: "1px solid #000", paddingTop: "3px" }}>{NOMBRE_COMPLETO.directora}<br />Director</div>
+            <div style={{ width: "35%", borderTop: "1px solid #000", paddingTop: "3px" }}>Colectivo docente</div>
+          </div>
+        </div>, document.body)}
+
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <div>
+          <div className="font-display" style={{ fontWeight: 700, fontSize: "0.95rem" }}>📚 Tercera Sesión Ordinaria · CTZ 25 nov y CTE 27 nov 2026</div>
+          <div className="text-sm" style={{ opacity: 0.65 }}>Material de la Supervisión 052 organizado: agenda, tema del Itinerario, PIC, seguimiento al PEMC y pendientes de diciembre.</div>
+        </div>
+        <button className="btn-secundario" style={{ fontSize: "0.75rem" }} onClick={() => onRegistrarBitacora && onRegistrarBitacora({ numero: "03", fecha: "2026-11-27", asuntos: "Itinerario del CTE: Vinculación de los elementos curriculares en la Fase 6. Intercambio y retroalimentación del PIC (etapas 5, 6 y 7). Seguimiento al PEMC (L/EP/RI). Asuntos generales de diciembre.", acuerdos: "" })}>✍️ Pasar a la bitácora de sesiones</button>
+      </div>
+
+      <div className="flex gap-2 flex-wrap mt-3">
+        {pestañas.map(([id, txt]) => <button key={id} onClick={() => setVista(id)} className={`chip-grado ${vista === id ? "activo" : ""}`} style={{ fontSize: "0.75rem" }}>{txt}</button>)}
+      </div>
+
+      <div className="mt-3 text-sm" style={{ lineHeight: 1.55 }}>
+        {vista === "resumen" && (<>
+          <div className="flex gap-2 flex-wrap mb-3">{pdf(CTE3_PDF.agenda, "Agenda CTZ 052")}{pdf(CTE3_PDF.directivos, "Orientaciones directivos")}{pdf(CTE3_PDF.docentes, "Orientaciones docentes (multigrado)")}{pdf(CTE3_PDF.tema1, "Tema 1 · Vinculación curricular")}</div>
+          {tit("Agenda del Consejo Técnico de Zona · 25 de noviembre de 2026, 8:00 h")}
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.8rem" }}><tbody>
+            {CTE3_AGENDA.map(([h, t], i) => <tr key={i} style={{ borderBottom: "1px solid var(--linea)" }}><td style={{ padding: "0.3rem", whiteSpace: "nowrap", fontWeight: 700, verticalAlign: "top" }}>{h}</td><td style={{ padding: "0.3rem" }}>{t}</td></tr>)}
+          </tbody></table>
+          <div className="mt-3">{tit("Propósitos de la sesión")}
+            <p style={li}>1. Orientar a supervisión y dirección para acompañar a los colectivos en su Itinerario, con diálogo, reflexión crítica y construcción colectiva.</p>
+            <p style={li}>2. Avanzar como comunidad de aprendizaje: diálogo y colaboración para tomar decisiones que atiendan las necesidades de los estudiantes.</p>
+          </div>
+          <div className="mt-3">{tit("Qué se trabaja en la sesión de la escuela (orientaciones SEP)")}
+            <p style={li}>• <b>Espacio para la reflexión y la transformación de la práctica:</b> el tema del Itinerario que eligió el colectivo.</p>
+            <p style={li}>• <b>Sistematización de una experiencia escolar</b> (solo si la escuela decidió participar).</p>
+            <p style={li}>• <b>Asuntos de organización de la escuela</b>, cuando lo decida el colectivo.</p>
+            <p style={li}>Las orientaciones piden usar los materiales con flexibilidad, partir de situaciones reales del aula (por ejemplo, el cierre del primer periodo de valoración) y favorecer el diálogo, no la exposición.</p>
+          </div>
+          <div className="mt-3">{tit("Itinerario del CTE · 5 principios")}
+            {CTE3_PRINCIPIOS.map(([a, b]) => <p key={a} style={li}><b>{a}:</b> {b}</p>)}
+          </div>
+          <div className="mt-3">{tit("Temáticas de reflexión propuestas (presentación de zona)")}
+            {CTE3_TEMATICAS.map((t) => <p key={t} style={li}>{t}</p>)}
+          </div>
+          <div className="mt-3">{tit("Pizarrón de noticias")}
+            {CTE3_NOTICIAS.map(([t, u]) => <p key={u} style={li}>• <a href={u} target="_blank" rel="noopener" style={{ color: "var(--azul)" }}>{t}</a></p>)}
+          </div>
+        </>)}
+
+        {vista === "tema" && (<>
+          <div className="flex gap-2 flex-wrap mb-2">{pdf(CTE3_PDF.tema1, "Material completo del tema (10 págs.)")}</div>
+          {tit("Vinculación de los elementos curriculares en la Fase 6")}
+          <p style={li}><b>Propósito:</b> identificar formas de vincular los elementos curriculares para fortalecer el trabajo colegiado y contextualizar el currículo en el codiseño del Programa Analítico y en las propuestas didácticas.</p>
+          <p style={li}>Tres niveles: <b>vinculación</b> (relaciones entre Contenidos, PDA, ejes y disciplinas) → <b>contextualización</b> (con la lectura de la realidad) → <b>integración curricular</b> (proyectos interdisciplinarios decididos en colectivo).</p>
+          <div className="mt-2">{CTE3_VINCULACION.map(([a, b]) => <p key={a} style={li}><b>{a}:</b> {b}</p>)}</div>
+          <div className="mt-3">{tit("Espacio para la reflexión (diálogo en colectivo)")}
+            <p style={li}>• De estas formas de vinculación, ¿cuáles hemos desarrollado?</p>
+            <p style={li}>• ¿Qué beneficios observamos en los estudiantes?</p>
+            <p style={li}>• ¿Cómo ayudaron al análisis de problemas del contexto?</p>
+            <p style={li}>• Actividad en equipos: elegir una situación y vincular Contenidos, PDA y Ejes. <b>Situación 1:</b> información falsa en redes sociales. <b>Situación 2:</b> uso excesivo de videojuegos.</p>
+          </div>
+          <div className="mt-3">{tit("Nuestra vinculación (Amado Nervo) — propuesta editable")}
+            <textarea className="campo" rows={11} value={datos.vinculacion || CTE3_PROPUESTA_VINCULACION} onChange={(e) => guardar({ ...datos, vinculacion: e.target.value })} />
+            <p style={{ opacity: 0.55, fontSize: "0.72rem" }}>Ya viene una propuesta ligada al PIC "Las matemáticas de todos los días". Cámbiela con lo que acuerde el colectivo; se guarda sola.</p>
+          </div>
+        </>)}
+
+        {vista === "pic" && (<>
+          {tit("Preguntas para el intercambio de experiencias del PIC")}
+          {CTE3_PREGUNTAS_PIC.map((q, i) => (
+            <div key={i} style={{ marginBottom: "0.6rem" }}>
+              <p style={{ ...li, fontWeight: 600 }}>{i + 1}. {q}</p>
+              <textarea className="campo" rows={2} placeholder="Respuesta del colectivo (opcional)" value={(datos.respuestas || {})[i] || ""} onChange={(e) => guardar({ ...datos, respuestas: { ...(datos.respuestas || {}), [i]: e.target.value } })} />
+            </div>
+          ))}
+          <div className="mt-3">{tit("Retroalimentación de la zona a las etapas del PIC")}
+            {CTE3_RETRO_PIC.map(([a, b]) => <p key={a} style={li}><b>{a}:</b> {b}</p>)}
+          </div>
+          {CTE3_ETAPAS.map((e) => (
+            <div key={e.n} className="mt-3" style={{ background: "var(--crema, #f3ece0)", borderRadius: "8px", padding: "0.6rem 0.8rem" }}>
+              {tit(e.titulo)}
+              {e.puntos.map((p) => <p key={p} style={li}>• {p}</p>)}
+            </div>
+          ))}
+          <p className="mt-2" style={{ opacity: 0.6, fontSize: "0.75rem" }}>Estas recomendaciones se pueden pasar al PIC en Programa Analítico y PIC → PIC paso a paso (etapas 5, 6 y 7 y Cronograma).</p>
+        </>)}
+
+        {vista === "pmc" && (<>
+          <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
+            {tit("Seguimiento al Programa de Mejora Continua por ámbito")}
+            <button className="btn-primario" style={{ fontSize: "0.75rem" }} onClick={imprimirPmc}><Printer size={14} /> Imprimir / PDF</button>
+          </div>
+          <p style={{ ...li, opacity: 0.7 }}>Marque el avance de cada ámbito: <b>L</b> Lograda (100%) · <b>EP</b> En proceso (50–99%) · <b>RI</b> Requiere intervención (&lt;50% o sin iniciar). Las evidencias ya traen una propuesta con lo que consta en la app; corríjalas si hace falta.</p>
+          {!cargado && <p style={{ opacity: 0.5 }}>Cargando…</p>}
+          {CTE3_PMC.map((f) => { const v = pmcDe(f); return (
+            <div key={f.id} className="mt-2" style={{ border: "1px solid var(--linea)", borderRadius: "10px", padding: "0.6rem 0.75rem" }}>
+              <div style={{ fontWeight: 700 }}>{f.ambito}</div>
+              <div style={{ fontSize: "0.78rem", opacity: 0.75 }}><b>Meta:</b> {f.meta}</div>
+              <div style={{ fontSize: "0.78rem", opacity: 0.75 }}><b>Acciones:</b> {f.acciones} · <b>Periodo:</b> {f.periodo}</div>
+              <div className="flex gap-2 flex-wrap mt-2">
+                {Object.entries(CTE3_AVANCES).map(([k, a]) => <button key={k} onClick={() => setPmc(f.id, "avance", v.avance === k ? "" : k)} className={`chip-grado ${v.avance === k ? "activo" : ""}`} style={{ fontSize: "0.7rem", ...(v.avance === k ? {} : { color: a.color }) }}>{a.txt}</button>)}
+              </div>
+              <label className="text-sm" style={{ display: "block", marginTop: "0.4rem", opacity: 0.7 }}>Evidencias recopiladas</label>
+              <textarea className="campo" rows={2} value={v.evidencia} onChange={(e) => setPmc(f.id, "evidencia", e.target.value)} />
+              <label className="text-sm" style={{ display: "block", marginTop: "0.3rem", opacity: 0.7 }}>Análisis de factores (logros, obstáculos, causas de desfase)</label>
+              <textarea className="campo" rows={2} value={v.analisis} onChange={(e) => setPmc(f.id, "analisis", e.target.value)} />
+            </div>
+          ); })}
+        </>)}
+
+        {vista === "diciembre" && (<>
+          {tit("Asuntos generales y pendientes (agenda de zona)")}
+          {CTE3_PENDIENTES.map((p) => { const ok = !!datos.pendientes[p.id]; return (
+            <label key={p.id} className="flex items-start gap-2" style={{ padding: "0.3rem 0", borderBottom: "1px dashed var(--linea)", cursor: "pointer", opacity: ok ? 0.55 : 1 }}>
+              <input type="checkbox" checked={ok} onChange={() => guardar({ ...datos, pendientes: { ...datos.pendientes, [p.id]: !ok } })} style={{ marginTop: "0.25rem" }} />
+              <span><b>{p.fecha ? fechaBonita(p.fecha) : "Sin fecha"}</b> · <span style={{ textDecoration: ok ? "line-through" : "none" }}>{p.txt}</span></span>
+            </label>
+          ); })}
+          <div className="mt-3">{tit("Juegos deportivos de Sector · 4 de diciembre (rol de la zona)")}
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.75rem" }}>
+              <thead><tr>{["Disciplina / rama", "Semifinal 1", "Semifinal 2", "Final"].map((h) => <th key={h} style={{ textAlign: "left", padding: "0.25rem", borderBottom: "1px solid var(--linea)" }}>{h}</th>)}</tr></thead>
+              <tbody>{[["Básquetbol varonil", "09:00 Zona 049 vs 055", "10:10 Zona 052 vs 050", "11:20–12:00"], ["Básquetbol femenil", "09:40 Zona 050 vs 049", "10:50 Zona 052 vs 055", "12:00–12:30"], ["Fútbol 11 varonil", "09:00 Zona 050 vs 049", "09:45 Zona 055 vs 052", "10:30–11:15"], ["Fútbol 5 femenil", "09:00 Zona 050 vs 055", "09:30 Zona 049 vs 052", "10:00–10:30"]].map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} style={{ padding: "0.25rem", borderBottom: "1px solid var(--linea)", fontWeight: /052/.test(c) ? 700 : 400 }}>{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+          <div className="mt-3">{tit("Notas del mes")}
+            <textarea className="campo" rows={3} placeholder="Acuerdos, recordatorios o lo que surja en diciembre" value={datos.notas || ""} onChange={(e) => guardar({ ...datos, notas: e.target.value })} />
+          </div>
+        </>)}
+      </div>
+    </div>
+  );
+}
+
 function CTE({ sesiones, setSesiones, usuario, onStamp }) {
   const formVacio = { numero: "", fecha: "", asuntos: "", acuerdos: "" };
   const [form, setForm] = useState(formVacio);
@@ -7591,9 +7879,17 @@ function CTE({ sesiones, setSesiones, usuario, onStamp }) {
   };
   const ordenadas = [...sesiones].sort((a, b) => b.fecha.localeCompare(a.fecha));
 
+  const prellenarBitacora = (d) => {
+    const ya = sesiones.find((x) => String(x.numero).replace(/^0+/, "") === String(d.numero).replace(/^0+/, ""));
+    if (ya) { iniciarEdicion(ya); setForm((f) => ({ ...f, asuntos: f.asuntos || d.asuntos })); }
+    else setForm({ ...formVacio, ...d });
+    setTimeout(() => { const el = document.getElementById("form-bitacora-cte"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 50);
+  };
+
   return (
     <div className="flex flex-col gap-4">
-      <div className="card" style={{ borderColor: "var(--azul)" }}>
+      <CTETerceraSesion onStamp={onStamp} onRegistrarBitacora={prellenarBitacora} />
+      <div className="card" id="form-bitacora-cte" style={{ borderColor: "var(--azul)" }}>
         <div className="flex items-center gap-2 mb-1">
           <Landmark size={16} color="var(--azul)" />
           <span className="font-display" style={{ fontWeight: 700, fontSize: "0.9rem" }}>{editandoId ? "Editar sesión CTE" : "Bitácora de sesiones CTE"}</span>
