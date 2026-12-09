@@ -19492,7 +19492,7 @@ function InformeBimestral({ onStamp, tutores, mesaDirectiva: mesaProp, contralor
   return (
     <div className="flex flex-col gap-4">
       <div className="flex gap-2 flex-wrap">
-        {["1", "2", "3", "4", "5", "6"].map((b) => (
+        {["1", "2", "3", "4", "5", "6", "7"].map((b) => (
           <button key={b} onClick={() => setBimestre(b)} className={`chip-grado ${bimestre === b ? "activo" : ""}`}>Bimestre {b}</button>
         ))}
       </div>
@@ -20302,7 +20302,7 @@ function DocumentosDireccion({ alumnos, onStamp, rolActual, subTabInicial }) {
   const exportarDatosParaPDFs = async () => {
     setExportando(true);
     const bimestres = {};
-    for (const b of ["1", "2", "3", "4", "5", "6"]) {
+    for (const b of ["1", "2", "3", "4", "5", "6", "7"]) {
       const v = await getStorage(`apf:informeBimestral:${b}`, null);
       if (v && v.filas && v.filas.length) bimestres[b] = v;
     }
