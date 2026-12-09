@@ -19275,6 +19275,52 @@ function InformeBimestralImprimible({ periodo, etiquetaCorte, fechaElaboracion, 
   );
 }
 
+// Portada del Corte de Caja (9 dic 2026, a petición del director): hoja carta
+// con escudo, datos de la escuela, ciclo escolar y espacio amplio para que
+// cada integrante firme y selle. Sin fecha ni dirección de la página.
+function PortadaCorteCaja({ mesaDirectiva, contraloria }) {
+  const md = mesaDirectiva || {}, cs = contraloria || {};
+  const hoy = new Date();
+  const ini = hoy.getMonth() >= 7 ? hoy.getFullYear() : hoy.getFullYear() - 1;
+  const cargo = (n, m, f) => (n ? (esMujerNombre(n) ? f : m) : m.replace(/e$/, "e(a)").replace(/o$/, "o(a)"));
+  const firmantes = [
+    { nombre: md.presidente || "", cargo: cargo(md.presidente, "Presidente", "Presidenta") + " de la A.P.F." },
+    { nombre: md.tesorero || "", cargo: cargo(md.tesorero, "Tesorero", "Tesorera") + " de la A.P.F." },
+    { nombre: cs.presidente || "", cargo: "Contraloría Social" },
+    { nombre: NOMBRE_COMPLETO.directora, cargo: "Director de la Escuela" },
+  ];
+  const guinda = "#7a1730", dorado = "#b8913a", serif = "Georgia, 'Times New Roman', serif";
+  return (
+    <div style={{ position: "relative", width: "8.5in", height: "10.95in", padding: ".55in .6in", overflow: "hidden", fontFamily: "Arial, Helvetica, sans-serif", color: "#3b0d18", background: "#fff", WebkitPrintColorAdjust: "exact", printColorAdjust: "exact" }}>
+      <div style={{ position: "absolute", inset: ".32in", border: `3px solid ${guinda}`, borderRadius: 6 }} />
+      <div style={{ position: "absolute", inset: ".42in", border: `1.2px solid ${dorado}`, borderRadius: 4 }} />
+      <img src="assets/oficios/marca_agua_ts.jpg" alt="" style={{ position: "absolute", left: "50%", top: "56%", width: "5.4in", transform: "translate(-50%,-50%)", opacity: 0.07 }} />
+      <div style={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+        <div style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 .15in" }}>
+          <img src={LOGO_SEP} alt="" style={{ height: ".62in" }} />
+          <img src={ESCUDO_ESCUELA} alt="" style={{ height: "1.15in" }} />
+        </div>
+        <div style={{ fontFamily: serif, fontWeight: 800, fontSize: "26pt", letterSpacing: 1, color: guinda, marginTop: ".18in" }}>TELESECUNDARIA “AMADO NERVO”</div>
+        <div style={{ fontSize: "10.5pt", fontWeight: 600, letterSpacing: ".5px", marginTop: 4 }}>C.C.T. 21ETV0473W · ZONA ESCOLAR 052 · CORDE IZÚCAR DE MATAMOROS</div>
+        <div style={{ fontSize: "9.5pt", color: "#5a3a40", marginTop: 3 }}>Xoyatla, Tepeojuma, Puebla · C.P. 74394</div>
+        <div style={{ marginTop: ".32in", fontFamily: serif, fontWeight: 800, fontSize: "50pt", lineHeight: 1, color: guinda, letterSpacing: 3 }}>CORTE<br />DE CAJA</div>
+        <div style={{ fontSize: "13pt", fontWeight: 700, letterSpacing: 3, textTransform: "uppercase", color: dorado, marginTop: ".18in" }}>Asociación de Padres de Familia</div>
+        <div style={{ fontSize: "11.5pt", marginTop: ".12in" }}>Informes bimestrales de ingresos, egresos y saldos</div>
+        <div style={{ marginTop: ".32in", background: guinda, color: "#fff", padding: ".16in .55in", borderRadius: 40, fontFamily: serif, fontWeight: 800, fontSize: "22pt", letterSpacing: 2, boxShadow: `0 0 0 4px #fff, 0 0 0 6px ${dorado}` }}>CICLO ESCOLAR {ini} – {ini + 1}</div>
+        <div style={{ marginTop: "auto", width: "100%", display: "grid", gridTemplateColumns: "1fr 1fr", gap: ".12in .5in", padding: "0 .25in .05in" }}>
+          {firmantes.map((f, i) => (
+            <div key={i} style={{ height: "1.45in", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
+              <div style={{ borderTop: "1.4px solid #3b0d18", marginBottom: 5 }} />
+              <div style={{ fontWeight: 700, fontSize: "10pt" }}>{f.nombre || " "}</div>
+              <div style={{ fontSize: "8.5pt", color: guinda, fontWeight: 600, letterSpacing: ".5px", textTransform: "uppercase" }}>{f.cargo}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function InformeBimestral({ onStamp, tutores, mesaDirectiva: mesaProp, contraloria: contraProp, datosEscuela: datosProp }) {
   // 20 nov 2026: los nombres de las firmas (Presidenta, Tesorera, Contraloría)
   // venían SOLO de lo que cargaba la pestaña de arriba; si esa carga tardaba o
@@ -19310,6 +19356,7 @@ function InformeBimestral({ onStamp, tutores, mesaDirectiva: mesaProp, contralor
   const [form, setForm] = useState({ descripcion: "", ingreso: "", egreso: "", categoria: "" });
   const [editandoId, setEditandoId] = useState(null);
   const [imprimiendo, setImprimiendo] = useState(false);
+  const [imprimiendoPortada, setImprimiendoPortada] = useState(false);
   const [generandoPDF, setGenerandoPDF] = useState(false);
   const [generandoPDFSupervision, setGenerandoPDFSupervision] = useState(false);
   const [errorPDF, setErrorPDF] = useState("");
@@ -19602,6 +19649,9 @@ function InformeBimestral({ onStamp, tutores, mesaDirectiva: mesaProp, contralor
               <button onClick={() => { setImprimiendo(true); onStamp && onStamp("Preparando"); setTimeout(() => window.print(), 150); }} className="btn-secundario" style={{ fontSize: "0.75rem" }}>
                 <Printer size={14} /> Vista / imprimir
               </button>
+              <button onClick={async () => { await firmasAlDescargar(); setImprimiendoPortada(true); document.body.classList.add("solo-portal"); window.onafterprint = () => { document.body.classList.remove("solo-portal"); setImprimiendoPortada(false); window.onafterprint = null; }; setTimeout(() => window.print(), 400); }} className="btn-secundario" style={{ fontSize: "0.75rem" }} title="Portada del ciclo escolar con espacio para firmas y sellos">
+                <Printer size={14} /> Portada
+              </button>
               <button onClick={descargarPDFOficial} disabled={generandoPDF} className="btn-primario" style={{ fontSize: "0.75rem" }}>
                 <Download size={14} /> {generandoPDF ? "Generando…" : "Descargar PDF oficial"}
               </button>
@@ -19624,6 +19674,13 @@ function InformeBimestral({ onStamp, tutores, mesaDirectiva: mesaProp, contralor
             datosEscuela={datosEscuela}
             imprimible={false}
           />
+          {imprimiendoPortada && ReactDOM.createPortal(
+            <div className="solo-impresion portal-impresion">
+              <style>{"@page { size: letter; margin: 0; }"}</style>
+              <PortadaCorteCaja mesaDirectiva={mesaDirectiva} contraloria={contraloria} />
+            </div>,
+            document.body
+          )}
           {imprimiendo && (
             <InformeBimestralImprimible
               periodo={periodo}
